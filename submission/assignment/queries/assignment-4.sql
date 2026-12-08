@@ -39,7 +39,7 @@ LEFT JOIN academic.Courses c
 ORDER BY
     d.[Name] ASC,
     c.Title ASC;
-    
+
 
 -- Task 03
 
@@ -58,3 +58,23 @@ JOIN [identity].Users u
 ORDER BY
     s.AdmissionDate DESC,
     s.StudentNumber ASC;
+
+    
+-- Task 04
+
+SELECT 
+    c.Code,
+    c.Title AS Course,
+    c.CreditHours,
+    c.Price
+FROM academic.Courses c
+WHERE c.IsActive = 1
+AND NOT EXISTS
+(
+    SELECT 1
+    FROM content.CourseModules cm
+    WHERE cm.CourseId = c.Id
+)
+ORDER BY
+    c.CreditHours DESC,
+    c.Title ASC;
