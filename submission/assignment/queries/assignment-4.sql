@@ -97,3 +97,24 @@ WHERE i.PaidAmount < i.TotalAmount
 ORDER BY
     Remaining DESC,
     i.InvoiceNumber ASC;
+
+
+-- Task 06
+
+SELECT
+    i.InvoiceNumber AS Invoice,
+    i.TotalAmount AS InvoiceTotal,
+    ISNULL(p.Amount, 0.00) AS Payment,
+    CONVERT(VARCHAR(16), p.PaidAtUtc, 120) AS PaidAtUtc,
+    CASE
+        WHEN p.InvoiceId IS NULL
+            THEN 'No Qualifying Payment'
+        ELSE 'Payment Recorded'
+    END AS Status
+FROM finance.Invoices i
+LEFT JOIN finance.Payments p
+    ON i.Id = p.InvoiceId
+    AND p.Amount >= 500
+ORDER BY
+    i.InvoiceNumber ASC,
+    p.PaidAtUtc DESC;
