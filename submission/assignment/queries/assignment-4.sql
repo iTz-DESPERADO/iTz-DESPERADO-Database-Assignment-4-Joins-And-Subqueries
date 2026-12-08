@@ -208,3 +208,33 @@ JOIN academic.Courses c
 ORDER BY
     ns.HireDate ASC,
     Instructor ASC;
+
+
+-- Task 11
+
+SELECT 
+    sp.StudentNumber AS StudentNo,
+    CONCAT(u.FirstName, ' ', u.LastName) AS [Name],
+    c.Code AS Code,
+    c.Title AS Course,
+    s.SectionCode AS Section,
+    c.PassingScore AS PassMark,
+    nr.FinalScore AS Score,
+    nr.FinalScore - c.PassingScore AS [Difference],
+    CASE
+        WHEN nr.FinalScore >= c.PassingScore THEN 'Passed'
+        WHEN nr.FinalScore < c.PassingScore THEN 'Failed'
+        ELSE 'Pending'
+    END AS Result
+FROM delivery.Enrollments nr
+JOIN [identity].StudentProfiles sp
+    ON nr.StudentId = sp.Id
+JOIN [identity].Users u 
+    ON sp.UserId = u.Id
+JOIN delivery.Sections s 
+    ON s.Id = nr.SectionId
+JOIN academic.Courses c 
+    ON c.Id = s.CourseId
+ORDER BY 
+    c.Title ASC,
+    Score DESC;
