@@ -78,3 +78,22 @@ AND NOT EXISTS
 ORDER BY
     c.CreditHours DESC,
     c.Title ASC;
+
+
+-- Task 05
+
+SELECT
+    s.StudentNumber AS StudentNo,
+    i.InvoiceNumber AS Invoice,
+    i.TotalAmount AS Total,
+    i.PaidAmount AS Paid,
+    (i.TotalAmount - i.PaidAmount) AS Remaining,
+    CONVERT(VARCHAR(16), i.DueAtUtc, 120) AS DueUtc,
+    DATEDIFF(DAY, GETUTCDATE(), i.DueAtUtc) AS DaysUntilDue
+FROM finance.Invoices i
+JOIN [identity].StudentProfiles s
+    ON s.Id = i.StudentId
+WHERE i.PaidAmount < i.TotalAmount
+ORDER BY
+    Remaining DESC,
+    i.InvoiceNumber ASC;
