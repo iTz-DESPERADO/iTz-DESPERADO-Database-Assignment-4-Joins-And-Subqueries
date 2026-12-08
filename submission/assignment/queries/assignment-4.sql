@@ -24,3 +24,18 @@ FROM academic.Courses c
 JOIN academic.Departments d 
     ON d.Id = c.DepartmentId
 WHERE c.IsActive = 1; -- هنا المفروض اعرف كمان القسم نفسه اصلا كمان active ولا لا بس مش مطلوب مني صراحه
+
+
+-- Task 02
+
+SELECT
+    d.Code AS DeptCode,
+    d.[Name] AS Department,
+    c.Code AS CourseCode,
+    ISNULL(c.Title, 'No Courses Available') AS Course
+FROM academic.Departments d
+LEFT JOIN academic.Courses c
+    ON d.Id = c.DepartmentId
+ORDER BY
+    d.[Name] ASC,
+    c.Title ASC;
