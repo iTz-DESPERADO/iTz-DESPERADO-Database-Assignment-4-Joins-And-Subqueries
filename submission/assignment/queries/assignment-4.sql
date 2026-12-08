@@ -137,3 +137,24 @@ JOIN academic.Courses c
 ORDER BY
    t.StartDate DESC,
    Section ASC;
+
+
+-- Task 08
+
+SELECT
+    sp.StudentNumber AS StudentNo,
+    CONCAT(u.FirstName, ' ', u.LastName) AS FullName,
+    sc.SectionCode AS Section,
+    CONVERT(VARCHAR(16), r.EnrolledAtUtc, 120) AS EnrolledAtUtc,
+    r.FinalScore,
+    ISNULL(CAST(r.FinalGrade AS VARCHAR(7)), 'Pending') AS Grade
+FROM delivery.Enrollments r
+JOIN delivery.Sections sc
+    ON sc.Id = r.SectionId
+JOIN [identity].StudentProfiles sp
+    ON sp.Id = r.StudentId
+JOIN [identity].Users u
+    ON u.Id = sp.UserId
+ORDER BY
+    r.FinalScore DESC,
+    sp.StudentNumber ASC;
