@@ -270,3 +270,31 @@ HAVING COUNT(*) >= 20
 ORDER BY
     OccupancyPercent DESC,
     Section ASC;
+
+-- Task 13
+
+SELECT
+    c.Code AS Code,
+    c.Title AS Course,
+    COUNT(nr.FinalScore) AS Graded,
+    MAX(nr.FinalScore) AS Highest,
+    MIN(nr.FinalScore) AS Lowest,
+    CAST(AVG(nr.FinalScore) AS DECIMAL(10, 2)) AS Average,
+    COUNT(CASE WHEN nr.FinalScore >= c.PassingScore THEN 1 END) AS Passed,
+    COUNT(CASE WHEN nr.FinalScore < c.PassingScore THEN 1 END) AS Failed
+FROM academic.Courses c
+JOIN delivery.Sections s
+    ON c.Id = s.CourseId
+JOIN delivery.Enrollments nr
+    ON s.Id = nr.SectionId
+    AND nr.FinalScore IS NOT NULL
+WHERE c.IsActive = 1
+GROUP BY
+    c.Id,
+    c.Code,
+    c.Title
+HAVING COUNT(nr.FinalScore) >= 10
+    AND AVG(nr.FinalScore) >= 85
+ORDER BY
+    Average DESC,
+    c.Code ASC;
