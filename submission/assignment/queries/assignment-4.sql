@@ -238,3 +238,35 @@ JOIN academic.Courses c
 ORDER BY 
     c.Title ASC,
     Score DESC;
+
+
+-- Task 12
+
+SELECT
+    c.Title AS Course,
+    s.SectionCode AS Section,
+    s.Capacity,
+    COUNT(*) AS SeatsTaken,
+    s.Capacity - COUNT(*) AS SeatsLeft,
+    CAST(
+        COUNT(*) * 100.0 / NULLIF(s.Capacity, 0)
+        AS DECIMAL(10, 2)
+    ) AS OccupancyPercent
+FROM delivery.Sections AS s
+JOIN academic.Courses AS c
+    ON c.Id = s.CourseId
+JOIN delivery.Enrollments AS e
+    ON e.SectionId = s.Id
+JOIN ref.EnrollmentStatuses AS es
+    ON es.Id = e.EnrollmentStatusId
+WHERE c.IsActive = 1
+    AND es.CountsTowardCapacity = 1
+GROUP BY
+    s.Id,
+    c.Title,
+    s.SectionCode,
+    s.Capacity
+HAVING COUNT(*) >= 20
+ORDER BY
+    OccupancyPercent DESC,
+    Section ASC;
