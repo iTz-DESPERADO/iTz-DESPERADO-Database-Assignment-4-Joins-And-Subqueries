@@ -439,3 +439,34 @@ GROUP BY
 ORDER BY
     DepartmentAverage DESC,
     Department ASC;
+
+
+-- Task 20
+
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+
+-- Developer A
+SELECT DISTINCT
+    s.Id,
+    s.StudentNumber
+FROM [identity].StudentProfiles AS s
+INNER JOIN delivery.Enrollments AS e
+    ON e.StudentId = s.Id
+ORDER BY s.StudentNumber, s.Id;
+
+-- Developer B
+SELECT
+    s.Id,
+    s.StudentNumber
+FROM [identity].StudentProfiles AS s
+WHERE EXISTS
+(
+    SELECT 1
+    FROM delivery.Enrollments AS e
+    WHERE e.StudentId = s.Id
+)
+ORDER BY s.StudentNumber, s.Id;
+
+SET STATISTICS TIME OFF;
+SET STATISTICS IO OFF;
